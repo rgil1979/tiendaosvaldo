@@ -2,7 +2,6 @@ import { Metadata } from "next"
 import Image from "next/image"
 import { siteConfig } from "@/config/site.config"
 import LegalLayout from "@/components/LegalLayout"
-import ContactForm from "./ContactForm"
 import styles from "../legal.module.css"
 
 export const metadata: Metadata = {
@@ -11,6 +10,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contacto" },
   openGraph:   { title: "Contacto — Tienda Osvaldo" },
 }
+
+// El mail llega a hola@ y Cloudflare Email Routing lo reenvía (S1-07, AD-07).
+const MAILTO = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent("Consulta desde tiendaosvaldo.com.ar")}`
 
 export default function ContactoPage() {
   return (
@@ -23,19 +25,20 @@ export default function ContactoPage() {
     >
       <div className={styles.contactLayout}>
 
-        {/* Formulario */}
+        {/* Mail: reemplaza al formulario, que nunca se configuró (S1-11) */}
         <div>
-          <h2 className={styles.formTitle}>Envianos un mensaje</h2>
-          <ContactForm />
+          <h2 className={styles.formTitle}>Escribinos por mail</h2>
+          <div className={styles.highlight}>
+            <p>
+              Mandá tu consulta, una sugerencia de producto o un error que hayas visto en el sitio a{" "}
+              <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.
+            </p>
+          </div>
+          <a href={MAILTO} className="btn btn-fill">✉️ Escribir un mail</a>
         </div>
 
         {/* Sidebar */}
         <div className={styles.infoCards}>
-          <div className={styles.infoCard}>
-            <div className={styles.infoCardIcon}>✉️</div>
-            <h3>Email directo</h3>
-            <p><a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></p>
-          </div>
           <div className={styles.infoCard}>
             <div className={styles.infoCardIcon}>📸</div>
             <h3>Instagram</h3>

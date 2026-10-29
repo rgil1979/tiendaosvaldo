@@ -21,7 +21,7 @@ export default function PrivacidadPage() {
         <p>Recolectamos información de uso del sitio de forma anónima a través de:</p>
         <ul>
           <li><strong>Google Analytics 4:</strong> datos de navegación anónimos como páginas visitadas, tiempo en el sitio y ubicación geográfica aproximada.</li>
-          <li><strong>Formulario de contacto:</strong> nombre y email para responder consultas. No compartimos esta información con terceros.</li>
+          <li><strong>Mails que nos mandás:</strong> si nos escribís a hola@tiendaosvaldo.com.ar, usamos tu dirección y tu mensaje solo para responderte. No compartimos esta información con terceros.</li>
         </ul>
       </Section>
 
